@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mwea LFC API Tester</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .test-section h3 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .success {
+            background-color: #27ae60;
+        }
+        .error {
+            background-color: #e74c3c;
+        }
+        .result {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .url-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .status.online {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status.offline {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .form-test {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .form-test input, .form-test textarea {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Mwea LFC API Tester</h1>
+        
+        <div class="test-section">
+            <h3>🔧 API Configuration</h3>
+            <label for="apiUrl">API Base URL:</label>
+            <input type="text" id="apiUrl" class="url-input" value="https://mwealegendfc.com/api" placeholder="Enter your domain API URL">
+            <button onclick="updateApiUrl()">Update API URL</button>
+            <div id="apiStatus" class="status offline">⚠️ Not Connected</div>
+        </div>
+
+        <div class="test-section">
+            <h3>🏠 API Status Test</h3>
+            <p>Test if your API is running and database is connected</p>
+            <button onclick="testApiStatus()">Test API Status</button>
+            <div id="statusResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>⚽ Matches API Test</h3>
+            <p>Test match-related endpoints</p>
+            <button onclick="testEndpoint('matches.php', 'All Matches')">Get All Matches</button>
+            <button onclick="testEndpoint('matches.php?next=1', 'Next Match')">Get Next Match</button>
+            <button onclick="testEndpoint('matches.php?recent=1', 'Recent Matches')">Get Recent Matches</button>
+            <div id="matchesResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📰 News API Test</h3>
+            <p>Test news article endpoints</p>
+            <button onclick="testEndpoint('news.php', 'All News')">Get All News</button>
+            <button onclick="testEndpoint('news.php?latest=1&limit=5', 'Latest News')">Get Latest 5 News</button>
+            <button onclick="testEndpoint('news.php?category=general', 'General News')">Get General News</button>
+            <div id="newsResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>👥 Leadership API Test</h3>
+            <p>Test leadership endpoints</p>
+            <button onclick="testEndpoint('leadership.php', 'All Leadership')">Get All Leadership</button>
+            <button onclick="testEndpoint('leadership.php?category=club_leadership', 'Club Leadership')">Get Club Leadership</button>
+            <button onclick="testEndpoint('leadership.php?category=executive_committee', 'Executive Committee')">Get Executive Committee</button>
+            <div id="leadershipResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📸 Gallery API Test</h3>
+            <p>Test gallery endpoints</p>
+            <button onclick="testEndpoint('gallery.php', 'All Images')">Get All Images</button>
+            <button onclick="testEndpoint('gallery.php?category=match', 'Match Images')">Get Match Images</button>
+            <button onclick="testEndpoint('gallery.php?featured=1', 'Featured Images')">Get Featured Images</button>
+            <div id="galleryResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📧 Contact Form Test</h3>
+            <p>Test contact form submission</p>
+            <div class="form-test">
+                <input type="text" id="testName" placeholder="Your Name" value="Test User">
+                <input type="email" id="testEmail" placeholder="Your Email" value="test@example.com">
+                <input type="text" id="testSubject" placeholder="Subject" value="API Test Message">
+                <textarea id="testMessage" placeholder="Your Message" rows="3">This is a test message from the API tester.</textarea>
+                <button onclick="testContactForm()">Submit Test Contact Form</button>
+            </div>
+            <div id="contactResult" class="result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Quick Health Check</h3>
+            <p>Run all basic tests at once</p>
+            <button onclick="runAllTests()" class="success">🏃‍♂️ Run All Tests</button>
+            <div id="healthResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let apiBaseUrl = 'https://mwealegendfc.com/api';
+
+        function updateApiUrl() {
+            const newUrl = document.getElementById('apiUrl').value.trim();
+            if (newUrl) {
+                apiBaseUrl = newUrl.endsWith('/') ? newUrl.slice(0, -1) : newUrl;
+                document.getElementById('apiUrl').value = apiBaseUrl;
+                document.getElementById('apiStatus').textContent = '🔄 URL Updated - Test Connection';
+                document.getElementById('apiStatus').className = 'status offline';
+            }
+        }
+
+        async function testApiStatus() {
+            const resultDiv = document.getElementById('statusResult');
+            const statusDiv = document.getElementById('apiStatus');
+            
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = '🔄 Testing API connection...';
+            
+            try {
+                const response = await fetch(`${apiBaseUrl}/`);
+                const data = await response.json();
+                
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if (data.status === 'success') {
+                    statusDiv.textContent = '✅ API Online & Database Connected';
+                    statusDiv.className = 'status online';
+                } else {
+                    statusDiv.textContent = '❌ API Response Error';
+                    statusDiv.className = 'status offline';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ Connection Error: ${error.message}`;
+                statusDiv.textContent = '❌ API Offline or URL Incorrect';
+                statusDiv.className = 'status offline';
+            }
+        }
+
+        async function testEndpoint(endpoint, testName) {
+            const resultId = endpoint.split('.php')[0] + 'Result';
+            const resultDiv = document.getElementById(resultId);
+            
+            if (!resultDiv) {
+                // Fallback for generic testing
+                console.log(`Testing ${testName}: ${endpoint}`);
+                return;
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = `🔄 Testing ${testName}...`;
+            
+            try {
+                const response = await fetch(`${apiBaseUrl}/${endpoint}`);
+                const data = await response.json();
+                
+                resultDiv.textContent = `✅ ${testName} Response:\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.textContent = `❌ ${testName} Error: ${error.message}`;
+            }
+        }
+
+        async function testContactForm() {
+            const resultDiv = document.getElementById('contactResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = '🔄 Submitting test contact form...';
+            
+            const formData = {
+                name: document.getElementById('testName').value,
+                email: document.getElementById('testEmail').value,
+                subject: document.getElementById('testSubject').value,
+                message: document.getElementById('testMessage').value
+            };
+            
+            try {
+                const response = await fetch(`${apiBaseUrl}/contact.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = `✅ Contact Form Response:\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.textContent = `❌ Contact Form Error: ${error.message}`;
+            }
+        }
+
+        async function runAllTests() {
+            const resultDiv = document.getElementById('healthResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = '🏃‍♂️ Running comprehensive API health check...\n\n';
+            
+            const tests = [
+                { name: 'API Status', endpoint: '' },
+                { name: 'Next Match', endpoint: 'matches.php?next=1' },
+                { name: 'Latest News', endpoint: 'news.php?latest=1&limit=3' },
+                { name: 'Club Leadership', endpoint: 'leadership.php?category=club_leadership' },
+                { name: 'Gallery Images', endpoint: 'gallery.php?limit=5' }
+            ];
+            
+            let results = [];
+            
+            for (const test of tests) {
+                try {
+                    const response = await fetch(`${apiBaseUrl}/${test.endpoint}`);
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        results.push(`✅ ${test.name}: PASS`);
+                    } else {
+                        results.push(`❌ ${test.name}: FAIL - ${data.message}`);
+                    }
+                } catch (error) {
+                    results.push(`❌ ${test.name}: ERROR - ${error.message}`);
+                }
+                
+                // Update display progressively
+                resultDiv.textContent = `🏃‍♂️ Running comprehensive API health check...\n\n${results.join('\n')}`;
+            }
+            
+            // Final summary
+            const passCount = results.filter(r => r.includes('✅')).length;
+            const summary = `\n\n📊 Health Check Summary: ${passCount}/${tests.length} tests passed`;
+            
+            resultDiv.textContent += summary;
+            
+            if (passCount === tests.length) {
+                resultDiv.textContent += '\n\n🎉 All systems operational! Your API is ready for production.';
+            } else {
+                resultDiv.textContent += '\n\n⚠️ Some issues detected. Check individual test results above.';
+            }
+        }
+
+        // Auto-test API status when page loads
+        window.addEventListener('load', () => {
+            // Give user a moment to update URL if needed
+            setTimeout(testApiStatus, 1000);
+        });
+    </script>
+</body>
+</html>

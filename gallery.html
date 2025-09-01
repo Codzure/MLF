@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mwea Legends FC — Gallery</title>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.classList.add('dark');
+      }
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: { primary: '#C83C2D', secondary: '#FDB913' },
+            borderRadius: { button: '8px' }
+          }
+        }
+      };
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Gallery Image Hover Effects */
+    .gallery-figure {
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .gallery-figure:hover {
+      transform: scale(1.08);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+    }
+
+    .gallery-figure img {
+      transition: all 0.3s ease-in-out;
+      width: 100%;
+      height: auto;
+    }
+
+    .gallery-figure:hover img {
+      filter: brightness(1.05) contrast(1.05) saturate(1.1);
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Add a subtle overlay effect on hover */
+    .gallery-figure:hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .gallery-figure:hover::before {
+      opacity: 1;
+    }
+
+    /* Glowing Frame Effect - Always Visible */
+    .gallery-figure::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: linear-gradient(45deg,
+        var(--glow-color-1, #ff6b6b),
+        var(--glow-color-2, #4ecdc4),
+        var(--glow-color-3, #45b7d1),
+        var(--glow-color-1, #ff6b6b)
+      );
+      background-size: 400% 400%;
+      border-radius: 16px;
+      z-index: -2;
+      opacity: 0.3;
+      transition: opacity 0.4s ease-in-out;
+      animation: glow-shift 4s ease-in-out infinite, glow-pulse 3s ease-in-out infinite;
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .gallery-figure:hover::after {
+      opacity: 0.7;
+      filter: blur(0.8px);
+    }
+
+    /* Animated color shifting - Enhanced */
+    @keyframes glow-shift {
+      0% {
+        background-position: 0% 50%;
+        filter: blur(1px) hue-rotate(0deg) brightness(1.2);
+      }
+      25% {
+        background-position: 100% 50%;
+        filter: blur(1.8px) hue-rotate(90deg) brightness(1.4);
+      }
+      50% {
+        background-position: 100% 100%;
+        filter: blur(1.2px) hue-rotate(180deg) brightness(1.6);
+      }
+      75% {
+        background-position: 0% 100%;
+        filter: blur(1.8px) hue-rotate(270deg) brightness(1.4);
+      }
+      100% {
+        background-position: 0% 50%;
+        filter: blur(1px) hue-rotate(360deg) brightness(1.2);
+      }
+    }
+
+    /* Additional glow pulse effect - Enhanced */
+    @keyframes glow-pulse {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+        filter: blur(1px) brightness(1);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1.01);
+        filter: blur(1.3px) brightness(1.3);
+      }
+    }
+
+    .gallery-figure:hover::after {
+      animation: glow-shift 3s ease-in-out infinite, glow-pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+
+  <script>
+    // Randomize glow colors for each gallery figure
+    document.addEventListener('DOMContentLoaded', function() {
+      const galleryFigures = document.querySelectorAll('.gallery-figure');
+
+      // Color palette for randomization
+      const colorPalette = [
+        // Reds and pinks
+        ['#ff6b6b', '#ff8e8e', '#ff4757'],
+        ['#ff3838', '#ff6b6b', '#ff8e8e'],
+        ['#e84393', '#fd79a8', '#fdcb6e'],
+
+        // Blues and cyans
+        ['#0984e3', '#00cec9', '#55a3ff'],
+        ['#3742fa', '#2f3542', '#57606f'],
+        ['#00b894', '#00cec9', '#81ecec'],
+
+        // Greens and teals
+        ['#00b894', '#55efc4', '#00cec9'],
+        ['#26de81', '#20bf6b', '#0fb9b1'],
+        ['#26de81', '#a4b0be', '#57606f'],
+
+        // Purples and magentas
+        ['#a55eea', '#8854d0', '#a29bfe'],
+        ['#9c88ff', '#a29bfe', '#fd79a8'],
+        ['#6c5ce7', '#a29bfe', '#fd79a8'],
+
+        // Oranges and yellows
+        ['#fdcb6e', '#e17055', '#fd79a8'],
+        ['#f39c12', '#e74c3c', '#9b59b6'],
+        ['#f1c40f', '#f39c12', '#e67e22'],
+
+        // Mixed vibrant colors
+        ['#ff9ff3', '#54a0ff', '#5f27cd'],
+        ['#00d2d3', '#54a0ff', '#ff9ff3'],
+        ['#ff7675', '#74b9ff', '#a29bfe'],
+
+        // Neon colors
+        ['#ff0080', '#00ff80', '#8000ff'],
+        ['#ffea00', '#ff0080', '#8000ff'],
+        ['#00ff80', '#0080ff', '#ff8000'],
+
+        // Pastel glows
+        ['#ffb3ba', '#bae1ff', '#ffffba'],
+        ['#ffdfba', '#baffc9', '#ffb3de'],
+        ['#e6baff', '#baffe6', '#ffd1ba'],
+
+        // Electric colors
+        ['#ff1744', '#2979ff', '#00e676'],
+        ['#ff9100', '#e91e63', '#2196f3'],
+        ['#4caf50', '#ff5722', '#9c27b0']
+      ];
+
+      galleryFigures.forEach((figure, index) => {
+        // Get random color set from palette
+        const randomColorSet = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+
+        // Apply the random colors as CSS custom properties
+        figure.style.setProperty('--glow-color-1', randomColorSet[0]);
+        figure.style.setProperty('--glow-color-2', randomColorSet[1]);
+        figure.style.setProperty('--glow-color-3', randomColorSet[2]);
+
+        // Add a slight delay to each animation for visual variety
+        const delay = Math.random() * 2; // Random delay between 0-2 seconds
+        figure.style.animationDelay = `${delay}s`;
+
+        // Add subtle transform variation
+        const rotateX = (Math.random() - 0.5) * 2; // -1 to 1 degree
+        const rotateY = (Math.random() - 0.5) * 2; // -1 to 1 degree
+        figure.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      // Add mouse movement effect for extra interactivity
+      galleryFigures.forEach(figure => {
+        figure.addEventListener('mousemove', function(e) {
+          const rect = this.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+
+          this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.08)`;
+        });
+
+        figure.addEventListener('mouseleave', function() {
+          const rotateX = (Math.random() - 0.5) * 2;
+          const rotateY = (Math.random() - 0.5) * 2;
+          this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-primary font-extrabold tracking-tight">Mwea Legends FC</a>
+      <a href="index.html" class="text-sm text-gray-600 dark:text-gray-300 hover:text-primary">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Club Gallery</h1>
+      <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">A collection of moments from our matches, trainings, and community activities.</p>
+    </div>
+
+		<!-- Masonry-style image grid (CSS columns) -->
+    	<div class="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 [column-gap:1rem]">
+      <figure class="gallery-figure overflow-hidden rounded-xl break-inside-avoid mb-4">
+        <img src="images/events/dsc_2638.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2642.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2644.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2646.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2648.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2649.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2651.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2652.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2655.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2657.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2658.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2662.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2663.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2666.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2670.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2671.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2672.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2676.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2678.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2683.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2684.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2685.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2693.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2694.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2699.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2700.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2701.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2703.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2704.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2706.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2708.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2710.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2711.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2712.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2714.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2715.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2727.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2729.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2731.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2732.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2733.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2735.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2740.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2743.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2744.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2746.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2747.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2751.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2754.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2755.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2760.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2761.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2765.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2767.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2769.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2772.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2773.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2777.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2781.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2787.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2788.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2789.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2790.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2791.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2792.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2793.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2794.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2795.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2796.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2797.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2798.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2799.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2800.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2801.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2802.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2803.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2804.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2805.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2806.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2807.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2808.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2809.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2810.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2811.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2812.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2813.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2814.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2815.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2816.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2817.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2818.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2819.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2820.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2821.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2822.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2823.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2824.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2825.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2826.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2827.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2828.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2829.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2830.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2831.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2832.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2833.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2834.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2835.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2836.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2837.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2838.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2839.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2840.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2841.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2842.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2843.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2844.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2845.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2846.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2847.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2848.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2849.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2850.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2851.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2852.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2853.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2854.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2855.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2856.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2857.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2858.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2859.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2860.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2861.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2862.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2863.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2864.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2865.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2866.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2867.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2868.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2869.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2870.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2871.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2872.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2873.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2874.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2875.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2876.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2877.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2878.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2879.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2880.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2881.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2882.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2883.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2884.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2885.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2886.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2887.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2888.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2889.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2890.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2891.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2892.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2893.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2894.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2895.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2896.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2897.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2898.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2899.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2900.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2901.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2902.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2903.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2904.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2905.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2906.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2907.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2908.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2909.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2910.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2911.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2912.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2913.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2914.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2915.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2916.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2917.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2918.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2919.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2920.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2921.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2922.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2923.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2924.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2925.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2926.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2927.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2928.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2929.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2930.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2931.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2932.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2933.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2934.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2935.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2936.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2937.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2938.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2939.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2940.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2941.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2942.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2943.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2944.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2945.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2946.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2947.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2948.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2949.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2950.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2951.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2952.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2953.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2954.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2955.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2956.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2957.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2958.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2959.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2960.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2961.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2962.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2963.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2964.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2965.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2966.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2967.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2968.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2969.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2970.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2971.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2972.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2973.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2974.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2975.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2976.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2977.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2978.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2979.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2980.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2981.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2982.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2983.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2984.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2985.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2986.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2987.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2988.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2989.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2990.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2991.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2992.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2993.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2994.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2995.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2996.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2997.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2998.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_2999.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3000.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3001.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3002.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3003.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3004.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3005.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3006.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3007.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3008.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3009.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3010.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3011.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3012.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3013.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3014.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3015.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3016.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3017.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3018.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3019.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3020.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3021.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3022.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3023.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3024.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3025.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3026.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3027.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3028.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3029.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3030.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3031.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3032.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3033.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3034.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3035.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3036.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3037.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3038.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3039.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3040.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3041.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3042.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3043.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3044.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3045.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3046.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3047.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3048.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3049.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3050.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3051.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3052.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3053.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3054.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3055.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3056.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3057.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3058.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3059.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3060.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3061.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3062.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3063.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3064.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3065.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3066.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3067.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3068.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3069.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3070.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3071.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3072.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3073.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3074.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3075.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3076.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3077.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3078.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3079.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3080.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3081.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3082.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3083.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3084.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3085.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3086.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3087.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3088.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3089.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3090.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3091.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3092.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3093.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3094.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3095.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3096.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3097.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3098.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3099.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3100.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3101.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3102.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3103.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3104.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3105.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3106.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3107.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3108.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3109.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3110.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3111.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3112.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3113.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3114.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3115.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3116.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3117.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3118.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3119.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3120.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3121.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3122.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3123.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3124.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3125.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3126.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3127.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3128.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3129.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3130.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3131.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3132.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3133.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3134.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3135.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3136.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3137.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3138.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3139.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3140.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3141.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3142.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3143.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3144.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3145.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3146.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3147.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3148.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3149.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3150.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3151.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3152.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3153.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3154.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3155.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3156.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3157.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3158.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3159.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3160.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3161.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3162.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3163.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3164.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3165.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3166.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3167.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3168.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3169.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3170.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3171.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3172.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3173.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3174.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3175.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3176.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3177.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3178.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3179.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3180.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3181.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3182.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3183.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3184.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3185.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3186.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3187.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3188.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3189.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3190.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3191.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3192.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3193.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3194.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3195.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3196.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3197.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3198.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3199.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3200.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3201.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3202.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3203.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3204.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3205.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3206.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3207.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3208.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3209.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3210.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3211.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3212.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3213.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3214.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+      <figure class="gallery-figure bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden break-inside-avoid mb-6">
+        <img src="images/events/dsc_3215.jpg" alt="Club photo" class="w-full h-auto object-cover" loading="lazy" />
+      </figure>
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="index.html" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-opacity-90">
+        Back to Home
+      </a>
+    </div>
+  </main>
+
+  <footer class="mt-14 py-8 text-center text-sm text-gray-500">
+    © 2025 Mwea Legends Football Club
+  </footer>
+</body>
+</html>
+

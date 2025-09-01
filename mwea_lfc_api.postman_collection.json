@@ -1,0 +1,420 @@
+{
+    "info": {
+        "name": "Mwea LFC Foundation API",
+        "description": "Complete API collection for Mwea Legends Football Club Foundation",
+        "version": "1.0.0",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://mwealegendfc.com/api",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "API Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/",
+                    "host": ["{{baseUrl}}"],
+                    "path": [""]
+                },
+                "description": "Check API status and database connection"
+            }
+        },
+        {
+            "name": "Matches",
+            "item": [
+                {
+                    "name": "Get All Matches",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/matches.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["matches.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Next Match",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/matches.php?next=1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["matches.php"],
+                            "query": [
+                                {
+                                    "key": "next",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Recent Matches",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/matches.php?recent=1&limit=5",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["matches.php"],
+                            "query": [
+                                {
+                                    "key": "recent",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Match by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/matches.php?id=1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["matches.php"],
+                            "query": [
+                                {
+                                    "key": "id",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Match",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"home_team\": \"Mwea Legends FC\",\n  \"away_team\": \"Test Opponents FC\",\n  \"match_date\": \"2025-09-15 15:00:00\",\n  \"venue\": \"Test Stadium\",\n  \"league\": \"Premier League\",\n  \"matchday\": 30,\n  \"match_description\": \"Test match created via API\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/matches.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["matches.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "News",
+            "item": [
+                {
+                    "name": "Get All News",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/news.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["news.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Latest News",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/news.php?latest=1&limit=5",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["news.php"],
+                            "query": [
+                                {
+                                    "key": "latest",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get News by Category",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/news.php?category=general&limit=3",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["news.php"],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "general"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "3"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Featured News",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/news.php?featured=1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["news.php"],
+                            "query": [
+                                {
+                                    "key": "featured",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create News Article",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Test News Article\",\n  \"content\": \"This is a test news article created via API for testing purposes.\",\n  \"excerpt\": \"Test article excerpt\",\n  \"category\": \"general\",\n  \"author\": \"API Tester\",\n  \"status\": \"published\",\n  \"featured\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/news.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["news.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Leadership",
+            "item": [
+                {
+                    "name": "Get All Leadership",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/leadership.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["leadership.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Club Leadership",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/leadership.php?category=club_leadership",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["leadership.php"],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "club_leadership"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Executive Committee",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/leadership.php?category=executive_committee",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["leadership.php"],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "executive_committee"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Community Leadership",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/leadership.php?category=community_leadership",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["leadership.php"],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "community_leadership"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Leadership Member",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Test Member\",\n  \"position\": \"Test Position\",\n  \"category\": \"community_leadership\",\n  \"bio\": \"Test bio for API testing\",\n  \"email\": \"test@mwealegends.com\",\n  \"phone\": \"+254700000000\",\n  \"order_priority\": 10\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/leadership.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["leadership.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Gallery",
+            "item": [
+                {
+                    "name": "Get All Gallery Images",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/gallery.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["gallery.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Match Images",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/gallery.php?category=match&limit=10",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["gallery.php"],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "match"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Featured Images",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/gallery.php?featured=1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["gallery.php"],
+                            "query": [
+                                {
+                                    "key": "featured",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Contact",
+            "item": [
+                {
+                    "name": "Submit Contact Form",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"subject\": \"API Testing\",\n  \"message\": \"This is a test message submitted via the API for testing purposes.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/contact.php",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["contact.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Contact Messages (Admin)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/contact.php?limit=10",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["contact.php"],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
+

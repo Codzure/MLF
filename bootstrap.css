@@ -1,0 +1,100 @@
+/* Foundation Bootstrap theme tweaks */
+
+:root {
+  --mlfc-primary: #C83C2D;
+  --mlfc-secondary: #FDB913;
+}
+
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.navbar .brand-script {
+  font-family: 'Pacifico', cursive;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(90deg, var(--mlfc-primary), #f05a49);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mlfc-primary);
+  --bs-btn-border-color: var(--mlfc-primary);
+  --bs-btn-hover-bg: #b43326;
+  --bs-btn-hover-border-color: #b43326;
+}
+
+.btn-warning {
+  --bs-btn-bg: var(--mlfc-secondary);
+  --bs-btn-border-color: var(--mlfc-secondary);
+  --bs-btn-hover-bg: #e0a40f;
+  --bs-btn-hover-border-color: #e0a40f;
+}
+
+.partner-card {
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem;
+  padding: 1rem;
+  background-color: #fff;
+}
+.partner-card img {
+  display: block;
+  margin: 0 auto .25rem auto;
+  height: 100px; /* uniform logo height */
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.partner-card .small {
+  text-align: center;
+}
+
+.icon-pill {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.hero-section {
+  background-image: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+}
+.hero-section .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(200,60,45,0.8), rgba(253,185,19,0.5));
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .25s ease;
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Small helpers */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+

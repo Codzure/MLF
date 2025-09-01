@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mwea Legends Football Club</title>
+    <script>
+      // Avoid flash of incorrect theme and configure Tailwind before it loads
+      (function() {
+        const root = document.documentElement;
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          root.classList.add('dark');
+        }
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              colors: { primary: '#C83C2D', secondary: '#FDB913' },
+              borderRadius: {
+                none: '0px', sm: '4px', DEFAULT: '8px', md: '12px', lg: '16px', xl: '20px', '2xl': '24px', '3xl': '32px', full: '9999px', button: '8px'
+              }
+            }
+          }
+        };
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+
+    <link rel="icon" href="images/misc/splash.jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+
+<body class="bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white dark:bg-gray-900 dark:text-gray-100">
+    <div id="splash-screen">
+        <div class="flex flex-col items-center text-center">
+            <img src="images/misc/splash.jpeg" alt="Mwea Legends Logo" class="splash-logo w-24 h-24 !rounded-full mb-4"/>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white dark:text-white animate-letter-slide">Mwea Legends FC</h1>
+            <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 mt-1">Loading experience...</p>
+        </div>
+    </div>
+    <!-- Header -->
+<header class="fixed top-0 left-0 right-0 bg-gray-900/80 backdrop-blur supports-[backdrop-filter]:bg-gray-900/60 shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="#" class="flex items-center">
+                    <img src="images/misc/splash.jpeg" alt="Mwea Legends FC Logo"
+                        class="w-10 h-10 mr-3 rounded-full object-cover">
+                    <span class="text-xl font-['Pacifico'] text-secondary">Mwea Legends FC</span>
+                </a>
+            </div>
+            <div class="flex items-center space-x-8">
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">Home</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">Match Center</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">Team</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">News</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">Community</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">About</a>
+                    <a href="#" class="text-white font-medium hover:text-secondary transition-all duration-300 relative group">Contact</a>
+                </nav>
+                <button id="themeToggle" class="w-10 h-10 flex items-center justify-center text-white" aria-label="Toggle theme">
+                    <i class="ri-sun-line text-xl"></i>
+                </button>
+                <button class="md:hidden w-10 h-10 flex items-center justify-center text-white">
+                    <i class="ri-menu-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Banner -->
+    <section class="w-full h-screen relative mt-16"
+        style="background-image: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-gradient-to-r from-red-600/80 via-red-500/60 to-orange-400/40"></div>
+        <div class="container mx-auto px-4 h-full flex items-center">
+            <div class="w-full md:w-3/5 text-white z-10">
+                <span
+                    class="inline-block bg-secondary/20 text-secondary px-4 py-1 !rounded-full text-sm font-medium mb-6">Est.
+                    2024 • Kirinyaga County</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Simba wa Mwea<span class="block text-2xl md:text-3xl mt-2 text-secondary">Uniting Through
+                        Football</span>
+                </h1>
+                <p class="text-xl mb-8 leading-relaxed">
+                    Born from the passion of former players and football enthusiasts in 2024,
+                    Mwea Legends FC began as informal training sessions before becoming a
+                    structured club in 2025. We represent the enduring love for football that
+                    truly has no age limit.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button
+                        class="btn-professional bg-secondary text-gray-900 dark:text-white px-8 py-4 !rounded-button font-semibold whitespace-nowrap flex items-center shadow-professional">
+                        <span>Join Our Club</span>
+                        <i class="ri-arrow-right-line ml-2"></i>
+                    </button>
+                    <button
+                        class="btn-professional bg-white/10 backdrop-blur text-white border-2 border-white/30 px-8 py-4 !rounded-button font-semibold whitespace-nowrap flex items-center shadow-professional-lg hover:shadow-professional-xl">
+                        <span class="text-white font-bold">Our Journey</span>
+                        <i class="ri-arrow-right-line ml-2 text-white"></i>
+                    </button>
+                </div>
+                <div class="mt-12 grid grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold text-secondary">2024</span>
+                        <span class="text-sm text-white/80">Founded</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold text-secondary">12</span>
+                        <span class="text-sm text-white/80">Elected Officials</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold text-secondary">∞</span>
+                        <span class="text-sm text-white/80">Love for Football</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Next Match -->
+<section class="py-16 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Next Match</h2>
+                <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 max-w-2xl mx-auto">
+                    Join us for our upcoming battle as we continue our journey in the
+                    Premier League.
+                </p>
+            </div>
+
+            <!-- Match Card with Football Field Background -->
+<div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-2xl shadow-professional-lg hover:shadow-professional-xl transition-all duration-300 overflow-hidden card-professional">
+                <!-- Header with Gradient -->
+                <div class="bg-gradient-to-r from-red-500 to-orange-400 text-white text-center py-6">
+                    <h3 class="text-xl font-bold mb-2">Premier League • Matchday 28</h3>
+                    <p class="text-lg">Sunday, August 17, 2025 • 15:00</p>
+                </div>
+
+                <!-- Football Field Background -->
+                <div class="relative bg-green-500 p-8"
+                    style="background-image: linear-gradient(90deg, #22c55e 0%, #16a34a 100%); background-size: 100% 100%;">
+                    <!-- Field Lines -->
+                    <div class="absolute inset-0 opacity-20">
+                        <div class="w-full h-full border-2 border-white !rounded-lg relative">
+                            <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-white dark:bg-gray-800 transform -translate-y-0.5">
+                            </div>
+                            <div
+                                class="absolute top-1/2 left-1/2 w-20 h-20 border-2 border-white !rounded-full transform -translate-x-1/2 -translate-y-1/2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teams and Match Info -->
+                    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <!-- Home Team -->
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-xl p-6 text-center shadow-professional card-professional">
+                            <img src="images/misc/splash.jpeg" alt="Mwea Legends FC Logo"
+                                class="w-20 h-20 mx-auto mb-3 rounded-full object-cover" />
+                            <h4 class="text-lg font-bold text-gray-900 dark:text-white dark:text-gray-100">Mwea Legends FC</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">HOME</p>
+                        </div>
+
+                        <!-- VS and Countdown -->
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-xl p-6 text-center shadow-professional card-professional">
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white dark:text-gray-100 mb-2">VS</h3>
+                            <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 mb-4">Match Preview</p>
+
+                            <!-- Countdown Timer -->
+                            <div class="flex justify-center items-center space-x-1 mb-4 text-red-500 font-bold text-lg">
+                                <span id="days">01</span><span>:</span>
+                                <span id="hours">05</span><span>:</span>
+                                <span id="minutes">13</span><span>:</span>
+                                <span id="seconds">08</span>
+                            </div>
+                            <div class="flex justify-center space-x-4 text-xs text-gray-500 dark:text-gray-400 mb-4">
+                                <span>Days</span>
+                                <span>Hours</span>
+                                <span>Minutes</span>
+                                <span>Seconds</span>
+                            </div>
+
+                            <button
+                                class="btn-professional bg-red-500 text-white px-6 py-2 !rounded-lg font-medium flex items-center mx-auto shadow-professional">
+                                <i class="ri-ticket-line mr-2"></i>
+                                Get Tickets
+                            </button>
+                        </div>
+
+                        <!-- Away Team -->
+                        <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-xl p-6 text-center shadow-professional card-professional">
+                            <img src="https://via.placeholder.com/80x80/1E40AF/FFFFFF?text=KFC" alt="Kisumu Lakeside FC"
+                                class="w-20 h-20 mx-auto mb-3 rounded-lg object-cover" />
+                            <h4 class="text-lg font-bold text-gray-900 dark:text-white dark:text-gray-100">Kisumu Lakeside FC</h4>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">AWAY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section with Location and Actions -->
+<div class="bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 p-6">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <!-- Location -->
+                        <div class="flex items-center text-gray-600 dark:text-gray-300">
+                            <i class="ri-map-pin-line text-primary mr-2"></i>
+                            <span>Gathigiriri Prisons Grounds, Kirinyaga</span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex gap-3">
+                            <button onclick="addToCalendar()"
+                                class="btn-professional bg-gray-600 text-white px-4 py-2 !rounded-lg font-medium flex items-center shadow-professional">
+                                <i class="ri-calendar-line mr-2"></i>
+                                Add to Calendar
+                            </button>
+                            <button onclick="shareMatch()"
+                                class="btn-professional bg-orange-400 text-white px-4 py-2 !rounded-lg font-medium flex items-center shadow-professional">
+                                <i class="ri-share-line mr-2"></i>
+                                Share Match
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Our Journey -->
+<section class="py-16 bg-white dark:bg-gray-800 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-block bg-primary/10 text-primary px-4 py-1 !rounded-full text-sm font-medium mb-4">Our
+                    Story</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Journey</h2>
+<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 max-w-2xl mx-auto">
+                    From informal weekly training sessions to a thriving football community, our
+                    journey embodies the belief that passion for football knows no age limit.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Club Leadership -->
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-xl p-8 shadow-sm">
+                    <div class="flex items-center mb-8">
+                        <div class="w-1 h-8 bg-primary !rounded-full mr-4"></div>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Club Leadership</h3>
+                    </div>
+
+                    <!-- Club Patron -->
+<div class="bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg p-6 mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="relative">
+                                <img src="images/leadership/gudson_muchina.jpeg" alt="Gudson Muchina"
+                                    class="w-20 h-20 !rounded-full object-cover border-4 border-white shadow-md" />
+                                <div
+                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">GM</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900 dark:text-white">Gudson Muchina</h4>
+                                <p class="text-primary font-semibold mb-3">Club Patron</p>
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-900 p-3 !rounded-lg border-l-4 border-primary">
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 italic">
+                                        "Supporting the enduring spirit of football that brings our community together."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Club Chairman -->
+<div class="bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg p-6 mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="relative">
+                                <img src="images/leadership/njeru_ndiga.jpeg" alt="Ndiga Njeru"
+                                    class="w-20 h-20 !rounded-full object-cover border-4 border-white shadow-md" />
+                                <div
+                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">NN</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900 dark:text-white">Ndiga Njeru</h4>
+                                <p class="text-primary font-semibold mb-3">Club Chairman</p>
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-900 p-3 !rounded-lg border-l-4 border-primary">
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 italic">
+                                        "Leading our club with dedication to preserve the beautiful game for all
+                                        generations."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Club Secretary -->
+                    <div class="bg-gray-50 dark:bg-gray-800 !rounded-lg p-6 mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="relative">
+                                <img src="images/leadership/josepth_kenyatta.jpeg" alt="Joseph Kenyatta"
+                                    class="w-20 h-20 !rounded-full object-cover border-4 border-white shadow-md" />
+                                <div
+                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">JK</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900 dark:text-white">Joseph Kenyatta</h4>
+                                <p class="text-primary font-semibold mb-3">Club Secretary</p>
+                                <div class="bg-white dark:bg-gray-800 p-3 !rounded-lg border-l-4 border-primary">
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 italic">
+                                        "Ensuring our club operations run smoothly while maintaining our founding
+                                        values."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Head Coach -->
+<div class="bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg p-6">
+                        <div class="flex items-start gap-4">
+                            <div class="relative">
+                                <img src="images/leadership/elias_munene.jpeg" alt="Elias Mugane"
+                                    class="w-20 h-20 !rounded-full object-cover border-4 border-white shadow-md" />
+                                <div
+                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">EM</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900 dark:text-white">Elias Mugane</h4>
+                                <p class="text-primary font-semibold mb-3">Head Coach</p>
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-900 p-3 !rounded-lg border-l-4 border-primary">
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 italic">
+                                        "Committed to developing skills and maintaining the joy of football in every
+                                        session."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Leadership Structure -->
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-xl p-8 shadow-sm">
+                    <div class="flex items-center mb-8">
+                        <div class="w-1 h-8 bg-primary !rounded-full mr-4"></div>
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Complete Leadership Structure</h3>
+                    </div>
+
+                    <!-- Executive Committee -->
+                    <div class="mb-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-1 h-6 bg-secondary !rounded-full mr-3"></div>
+                            <h4 class="text-lg font-bold text-primary">Executive Committee</h4>
+                        </div>
+                        <div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/kennedy_mulei.jpeg" alt="Kennedy Mulei"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">KM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Vice Chairman:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Kennedy Mulei</p>
+                                </div>
+                            </div>
+<div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/Patrick_Mwangi.jpeg" alt="Patrick Mwangi"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">PM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Treasurer:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Patrick Mwangi</p>
+                                </div>
+                            </div>
+<div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/Julius_Mutugi.jpeg" alt="Julius Mutugi"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">JM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Organizing Secretary:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Julius Mutugi</p>
+                                </div>
+                            </div>
+<div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/michael_kago.jpeg" alt="Michael Kago"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">MK</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Vice Secretary:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Michael Kago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Team -->
+                    <div class="mb-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-1 h-6 bg-secondary !rounded-full mr-3"></div>
+                            <h4 class="text-lg font-bold text-primary">Technical Team</h4>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 !rounded-lg">
+                            <div class="relative">
+                                <img src="images/leadership/braswell_wambua.jpeg" alt="Braswell Wambua"
+                                    class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                <div
+                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">BW</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white">Assistant Coach:</p>
+                                <p class="text-gray-600 dark:text-gray-300">Braswell Wambua</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Leadership -->
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <div class="w-1 h-6 bg-secondary !rounded-full mr-3"></div>
+                            <h4 class="text-lg font-bold text-primary">Team Leadership</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/more_image.jpeg" alt="Antony Macharia"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">AM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Captain:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Antony Macharia</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/more_image1.jpeg" alt="James Karuru"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">JK</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Assistant Captain:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">James Karuru</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 bg-gray-50 dark:bg-gray-800 !rounded-lg">
+                                <div class="relative">
+                                    <img src="images/leadership/peter_kariuki.jpeg" alt="Peter Muriuki"
+                                        class="w-16 h-16 !rounded-full object-cover border-2 border-white shadow-sm" />
+                                    <div
+                                        class="absolute -bottom-1 -right-1 w-6 h-6 bg-primary !rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs font-bold">PM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Discipline Master:</p>
+                                    <p class="text-gray-600 dark:text-gray-300">Peter Muriuki</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="mt-16">
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Our Journey Timeline</h3>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Key milestones in our club's development from foundation to championship success.
+                    </p>
+                </div>
+                <div class="relative max-w-4xl mx-auto pl-10 border-l-2 border-primary space-y-16">
+                    <div class="timeline-item relative">
+                        <div class="bg-white dark:bg-gray-800 shadow-md !rounded-lg p-6 ml-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">
+                                2024: The Genesis
+                            </h3>
+<p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 mb-4">
+                                It began with a small circle of friends - former teammates from local amateur clubs,
+                                colleagues from workplaces, and local residents who shared a common yearning for regular
+                                football activity. Weekly training sessions focused on recreation, fitness, and
+                                rekindling the joy of playing without competitive pressures.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="images/group-photos/group_image.jpeg" alt="Friends Training"
+                                    class="!rounded-md w-full h-auto object-contain bg-gray-50 dark:bg-gray-800" />
+                                <img src="images/group-photos/group_image1.jpeg" alt="Weekly Sessions"
+                                    class="!rounded-md w-full h-auto object-contain bg-gray-50 dark:bg-gray-800" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item relative">
+                        <div class="bg-white dark:bg-gray-800 shadow-md !rounded-lg p-6 ml-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">
+                                2025: Official Formation
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                The pivotal moment arrived when the group decided to test their mettle against other
+                                teams. Gathigiri prisons management offered them a regular pitch for organized matches.
+                                Through friendly matches with similar clubs, they realized there was a gap in local
+                                football for older players, leading to the official formation of Mwea Legends Football
+                                Club.
+                            </p>
+                            <img src="images/group-photos/group_image2.jpeg" alt="Official Formation"
+                                class="!rounded-md w-full h-auto object-contain bg-gray-50 dark:bg-gray-800" />
+                        </div>
+                    </div>
+                    <div class="timeline-item relative">
+                        <div class="bg-white dark:bg-gray-800 shadow-md !rounded-lg p-6 ml-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">
+                                Founding Committee Established
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                A founding committee was established with Gudson Muchina as patron, Ndiga Njeru as
+                                chairman, and Julius Mutugi as organizing secretary, along with Patrick Mwangi as
+                                treasurer and Joseph Kenyatta to spearhead organizational efforts. The club began
+                                recruiting additional players of similar age and mindset, seeking affiliation with local
+                                football associations.
+                            </p>
+                            <img src="images/group-photos/group_image3.jpeg" alt="Committee Formation"
+                                class="!rounded-md w-full h-auto object-contain bg-gray-50 dark:bg-gray-800" />
+                        </div>
+                    </div>
+                    <div class="timeline-item relative">
+                        <div class="bg-white dark:bg-gray-800 shadow-md !rounded-lg p-6 ml-6">
+                            <h3 class="text-2xl font-bold text-primary mb-2">
+                                Present Day: Thriving Community
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Today, Mwea Legends Football Club continues to thrive as a testament to its enduring
+                                foundation. It stands as more than just a football team; it is a community, a social
+                                hub, and a living embodiment of the belief that the love for football truly has no age
+                                limit. The club enjoys competitive spirit through friendly matches while maintaining
+                                focus on recreation and camaraderie.
+                            </p>
+                            <img src="images/team/our_team.jpeg" alt="Thriving Community"
+                                class="!rounded-md w-full h-auto object-contain bg-gray-50 dark:bg-gray-800" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Team Section -->
+    <section class="py-16 bg-white dark:bg-gray-800 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Meet Our Team</h2>
+<p class="text-gray-600 dark:text-gray-300 dark:text-white max-w-2xl mx-auto">
+                    The heart and soul of Mwea Legends FC - passionate players who embody the spirit
+                    of recreational football and community camaraderie.
+                </p>
+            </div>
+            <!-- Carousel Container -->
+            <div class="relative max-w-5xl mx-auto">
+                <div class="carousel-container overflow-hidden !rounded-2xl">
+                    <div class="carousel-track flex transition-transform duration-500 ease-in-out" id="teamCarousel">
+                        <!-- Slide 1 - Team Together -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/our_team.jpeg"
+                                    alt="Team Together" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Together</h3>
+                                    <p class="text-lg md:text-xl opacity-90">United in passion and purpose</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 - Team Unity -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/our_team1.jpeg"
+                                    alt="Team Unity" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Unity</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Strength through togetherness</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 - Team Spirit -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/our_team2.jpeg"
+                                    alt="Team Spirit" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Spirit</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Celebrating our journey</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 - Team Moments -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/our_team3.jpeg"
+                                    alt="Team Moments" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Moments</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Creating lasting memories</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 - Team Celebration -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/group-photos/group_image4.jpeg"
+                                    alt="Team Celebration" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Celebration</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Victory brings us together</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 6 - Team Bonding -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/group-photos/group_image5.jpeg"
+                                    alt="Team Bonding" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Bonding</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Building lifelong friendships</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 7 - Team Pride -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/group-photos/group_image6.jpeg"
+                                    alt="Team Pride" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Pride</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Wearing our colors with honor</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 8 - Team Legacy -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/group-photos/group_image7.jpeg"
+                                    alt="Team Legacy" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Team Legacy</h3>
+                                    <p class="text-lg md:text-xl opacity-90">Building our legend together</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 9 - Our Team -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/our_team.jpeg"
+                                    alt="Our Team" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Our Team</h3>
+                                    <p class="text-lg md:text-xl opacity-90">The heart of Mwea Legends</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 10 - Youth Team -->
+                        <div class="carousel-slide w-full flex-shrink-0 relative">
+                            <div class="relative h-96 md:h-[500px]">
+                                <img src="images/team/youth_team.jpeg"
+                                    alt="Youth Team" class="w-full h-full object-cover" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+                                </div>
+                                <div class="absolute bottom-8 left-8 text-white">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Youth Team</h3>
+                                    <p class="text-lg md:text-xl opacity-90">The future of our club</p>
+                                </div>
+                                <!-- Navigation Arrows -->
+                                <button
+                                    class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="previousSlide()">
+                                    <i class="ri-arrow-left-line text-xl"></i>
+                                </button>
+                                <button
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 text-white p-2 !rounded-full transition-colors"
+                                    onclick="nextSlide()">
+                                    <i class="ri-arrow-right-line text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Dots -->
+                <div class="flex justify-center mt-6 space-x-2 flex-wrap">
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-primary transition-colors"
+                        onclick="goToSlide(0)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(1)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(2)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(3)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(4)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(5)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(6)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(7)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(8)"></button>
+                    <button class="carousel-dot w-3 h-3 !rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+                        onclick="goToSlide(9)"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Community Section -->
+<section class="py-16 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Community</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Mwea Legends FC is more than just a football club - we're a
+                    community united by passion.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Fan Zone -->
+<div class="bg-white dark:bg-gray-800 dark:bg-gray-800 shadow-md !rounded-lg overflow-hidden">
+
+
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/fans/fan_zone.jpeg" alt="Fan Zone" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Fan Zone</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Join our passionate supporters and become part of the Mwea
+                            Legends family. Share your experiences and connect with fellow
+                            fans.
+                        </p>
+                                <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 dark:text-gray-200 px-3 py-1 !rounded-full text-sm">#MweaLegends</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 dark:text-gray-200 px-3 py-1 !rounded-full text-sm">#GreenArmy</span>
+                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 dark:text-gray-200 px-3 py-1 !rounded-full text-sm">#LegendsFaithful</span>
+                        </div>
+                        <button
+                            class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">
+                            Fan Gallery
+                        </button>
+                    </div>
+                </div>
+                <!-- Youth Academy -->
+                <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 shadow-md !rounded-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Young%20African%20football%20players%20in%20training%2C%20youth%20academy%20session%2C%20children%20learning%20football%20skills%2C%20sports%20education%2C%20coaching%20young%20talent%2C%20football%20development%20program&width=600&height=400&seq=24&orientation=landscape"
+                            alt="Youth Academy" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Youth Academy</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Our renowned youth development program nurtures the next
+                            generation of football talent, providing a pathway to
+                            professional careers.
+                        </p>
+                        <ul class="mb-6 space-y-2">
+                            <li class="flex items-center">
+                                <i class="ri-check-line text-primary mr-2"></i>
+                                <span>Professional coaching staff</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="ri-check-line text-primary mr-2"></i>
+                                <span>State-of-the-art training facilities</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="ri-check-line text-primary mr-2"></i>
+                                <span>Educational support programs</span>
+                            </li>
+                        </ul>
+                        <button
+                            class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <!-- Community Outreach -->
+                <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 shadow-md !rounded-lg overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Football%20players%20in%20green%20uniforms%20visiting%20a%20local%20school%2C%20community%20outreach%20program%2C%20footballers%20interacting%20with%20children%2C%20charity%20work%2C%20sports%20giving%20back%20to%20community%2C%20social%20responsibility&width=600&height=400&seq=25&orientation=landscape"
+                            alt="Community Outreach" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">
+                            Community Outreach
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            We're committed to making a positive impact beyond the pitch
+                            through various community initiatives and charitable programs.
+                        </p>
+                        <div class="mb-6">
+                            <div class="flex items-center mb-2">
+                                <div
+                                    class="w-12 h-12 !rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                                    <i class="ri-heart-line text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Mwea Football for All</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                                        Providing access to football for underprivileged youth
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div
+                                    class="w-12 h-12 !rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                                    <i class="ri-book-open-line text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Education Support Program</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                                        Scholarships and educational resources for local students
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap">
+                            Our Initiatives
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fan Zone -->
+<section class="py-16 bg-white dark:bg-gray-800 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Fan Zone</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Experience the passion and energy of our incredible fans who bring life to every
+                    match and celebration.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Match Day Magic -->
+                <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/fans/fan_zone.jpeg" alt="Match Day Magic" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Match Day Magic</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Our fans create an electric atmosphere that motivates the team and makes every
+                            match memorable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- United We Stand -->
+                <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/fans/fan_zone1.jpeg" alt="United We Stand" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">United We Stand</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Together we celebrate victories, support through challenges, and build lasting
+                            friendships.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Legendary Spirit -->
+                <div class="bg-white dark:bg-gray-800 !rounded-lg shadow-md overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="images/fans/fan_zone3.jpeg" alt="Legendary Spirit" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Legendary Spirit</h3>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            The true spirit of Mwea Legends lives in our passionate supporters who embody our
+                            values.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Join Our Fan Community -->
+            <div class="text-center bg-gray-50 dark:bg-gray-800 dark:bg-gray-800 !rounded-lg p-8">
+                <div class="mb-6">
+                    <div class="w-16 h-16 bg-primary/10 !rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-football-line text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Join Our Fan Community!</h3>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+                        Be part of the Mwea Legends family. Follow us on social media, attend our matches,
+                        and help us create an amazing atmosphere every game day.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#"
+                        class="bg-blue-600 text-white px-6 py-3 !rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center">
+                        <i class="ri-facebook-fill mr-2"></i>
+                        Follow on Facebook
+                    </a>
+                    <a href="#"
+                        class="bg-yellow-500 text-white px-6 py-3 !rounded-lg font-semibold hover:bg-yellow-600 transition-colors flex items-center">
+                        <i class="ri-twitter-fill mr-2"></i>
+                        Follow on Twitter
+                    </a>
+                    <a href="#"
+                        class="bg-green-600 text-white px-6 py-3 !rounded-lg font-semibold hover:bg-green-700 transition-colors flex items-center">
+                        <i class="ri-whatsapp-line mr-2"></i>
+                        Join WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-16 bg-white dark:bg-gray-800 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Gallery</h2>
+                <p class="text-gray-600 dark:text-gray-300 dark:text-gray-300 max-w-2xl mx-auto">
+                    Moments that define Mwea Legends FC — from match days and training to community impact.
+                </p>
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="./gallery.html" target="_self" rel="noopener" onclick="window.location.href='gallery.html'; return true;" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 inline-flex items-center">
+                    <i class="ri-image-line mr-2"></i>
+                    View All Photos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+<section class="py-16 bg-gray-50 dark:bg-gray-800 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Washirika Wetu
+                </h2>
+                <p class="text-primary text-lg font-semibold mb-4">Our Valued Partners</p>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Together with our partners, we're building a stronger future for
+                    Kenyan football and our community.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+                <!-- Equity Bank -->
+                <div
+                    class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-20 h-20 flex items-center justify-center mb-4">
+                        <img src="images/partners/equity_bank.jpeg" alt="Equity Bank" class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-lg font-bold text-center">Equity Bank</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center">Banking Partner</p>
+                </div>
+
+                <!-- Nice City -->
+                <div
+                    class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 !rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-20 h-20 flex items-center justify-center mb-4">
+                        <img src="images/partners/nice_city.jpeg" alt="Nice City" class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-lg font-bold text-center">Nice City</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center">Development Partner</p>
+                </div>
+
+                <!-- KCB Bank -->
+                <div
+                    class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 !rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-20 h-20 flex items-center justify-center mb-4">
+                        <img src="images/partners/kcb_bank.jpeg" alt="KCB Bank" class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-lg font-bold text-center">KCB Bank</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center">Financial Partner</p>
+                </div>
+
+                <!-- EastMatt Supermarket -->
+                <div
+                    class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 !rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-20 h-20 flex items-center justify-center mb-4">
+                        <img src="images/partners/eastmatt_supermarket.jpeg" alt="EastMatt Supermarket"
+                            class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-lg font-bold text-center">EastMatt Supermarket</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center">Retail Partner</p>
+                </div>
+
+                <!-- Thibiti Water Drops -->
+                <div
+                    class="flex flex-col items-center p-6 bg-white dark:bg-gray-800 !rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-20 h-20 flex items-center justify-center mb-4">
+                        <img src="images/partners/thibiti_water_drops.jpeg" alt="Thibiti Water Drops"
+                            class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-lg font-bold text-center">Thibiti Water Drops</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 text-center">Water Solutions Partner</p>
+                </div>
+            </div>
+
+            <!-- Partnership Benefits -->
+            <div class="mt-16 text-center">
+                <div class="bg-white dark:bg-gray-800 dark:bg-gray-800 !rounded-lg p-8 shadow-sm">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Partnership Benefits</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center mb-3">
+                                <i class="ri-community-line text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Community Impact</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Supporting local football development and youth programs
+                            </p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center mb-3">
+                                <i class="ri-trophy-line text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Excellence</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Promoting sporting excellence and competitive spirit</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center mb-3">
+                                <i class="ri-handshake-line text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Partnership</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Building lasting relationships for mutual growth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section class="py-16 bg-gray-100 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contact Us</h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    Ready to join our football family? Have questions about training sessions or
+                    sponsorship opportunities? We'd love to hear from you!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Get In Touch -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-8">Get In Touch</h3>
+
+                    <!-- Phone -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-phone-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Phone</h4>
+                            <p class="text-gray-600 dark:text-gray-300">+254 712 345 678</p>
+                            <p class="text-gray-600 dark:text-gray-300">+254 723 456 789</p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-mail-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Email</h4>
+                            <p class="text-gray-600 dark:text-gray-300">info@mwealegends.com</p>
+                            <p class="text-gray-600 dark:text-gray-300">chairman@mwealegends.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Training Ground -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-map-pin-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Training Ground</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Gathigiri Grounds</p>
+                            <p class="text-gray-600 dark:text-gray-300">Mwea, Kirinyaga County</p>
+                        </div>
+                    </div>
+
+                    <!-- Training Times -->
+                    <div class="flex items-start gap-4 mb-6">
+                        <div
+                            class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-time-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Training Times</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Weekends: 3:00 PM - 6:00 PM</p>
+                            <p class="text-gray-600 dark:text-gray-300">Weekdays: 5:00 PM - 7:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Key Contacts -->
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 bg-primary/10 !rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-team-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Key Contacts</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Chairman: Ndiga Njeru</p>
+                            <p class="text-gray-600 dark:text-gray-300">Secretary: Joseph Kenyatta</p>
+                            <p class="text-gray-600 dark:text-gray-300">Coach: Elias Mugane</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Send Us a Message -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-8">Send Us a Message</h3>
+
+                    <form class="space-y-6">
+                        <!-- Name Fields -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name *</label>
+                                <input type="text" placeholder="Your first name"
+                                    class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name *</label>
+                                <input type="text" placeholder="Your last name"
+                                    class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address *</label>
+                            <input type="email" placeholder="your.email@example.com"
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors">
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+                            <input type="tel" placeholder="+254 7XX XXX XXX"
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors">
+                        </div>
+
+                        <!-- Interest -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">I'm interested in *</label>
+                            <select
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors">
+                                <option>Select your interest</option>
+                                <option>Joining as a Player</option>
+                                <option>Youth Training Programs</option>
+                                <option>Sponsorship Opportunities</option>
+                                <option>Partnership Inquiries</option>
+                                <option>General Information</option>
+                                <option>Media & Press</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message *</label>
+                            <textarea rows="5" placeholder="Tell us more about your interest in Mwea Legends FC..."
+                                class="w-full px-4 py-3 border border-gray-300 !rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-colors resize-vertical"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            class="w-full bg-primary text-white px-8 py-4 !rounded-lg font-semibold hover:bg-opacity-90 transition-colors flex items-center justify-center">
+                            <i class="ri-send-plane-line mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8"
+        style="background-image: url('https://readdy.ai/api/search-image?query=Dark%20African%20pattern%20background%20with%20traditional%20Kenyan%20tribal%20motifs%2C%20subtle%20geometric%20shapes%2C%20cultural%20patterns%20in%20deep%20charcoal%20tones%2C%20modern%20interpretation%20of%20heritage%20designs&width=1920&height=1080&seq=29&orientation=landscape'); background-blend-mode: overlay;">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="mb-6 inline-block">
+                        <img src="images/misc/splash.jpeg" alt="Mwea Legends FC Logo" class="w-12 h-12 rounded-full object-cover" />
+                    </a>
+                    <p class="text-gray-400 mb-6">
+                        Born from passion, driven by excellence. Since 1985, we've been
+                        more than a club - we're a community legacy.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors">
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors">
+                            <i class="ri-youtube-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Team</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Fixtures</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">News</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Shop</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Club Information</h3>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">History</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Stadium</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Youth Academy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Community</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">Sponsors</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="ri-map-pin-line text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">Mwea Legends Stadium, Kirinyaga County, Kenya</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="ri-phone-line text-primary mr-3"></i>
+                            <span class="text-gray-400">+254 712 345 678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="ri-mail-line text-primary mr-3"></i>
+                            <span class="text-gray-400">info@mwealegends.co.ke</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6">
+                        <h4 class="font-semibold mb-2">Stadium Location</h4>
+                        <div class="h-40 bg-gray-800 dark:bg-gray-800 !rounded-lg overflow-hidden">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.654!2d37.4012647!3d-0.6938009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1826237097fc6dc9%3A0xaf1d772dd15daef6!2sGathigiriri%20Kenya%20prison!5e0!3m2!1sen!2ske!4v1642000000000!5m2!1sen!2ske"
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="w-full h-full">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2025 Mwea Legends Football Club. All rights reserved.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="text-gray-500 dark:text-gray-400 text-sm hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 text-sm hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-500 dark:text-gray-400 text-sm hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 !rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300">
+        <i class="ri-arrow-up-line text-xl"></i>
+    </button>
+    <script src="script.js"></script>
+</body>
+
+</html>

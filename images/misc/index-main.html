@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mwea Legends Football Club</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#C83C2D", secondary: "#FDB913" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body {
+      font-family: 'Montserrat', sans-serif;
+      }
+      .news-card:hover .news-overlay {
+      opacity: 1;
+      }
+      .player-card:hover .player-overlay {
+      opacity: 1;
+      }
+      .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #0E5F2F;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      }
+      .timeline-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background-color: #0E5F2F;
+      left: 0;
+      top: 50%;
+      }
+      .countdown-item {
+      position: relative;
+      }
+      .countdown-item:not(:last-child)::after {
+      content: ":";
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      font-weight: bold;
+      color: #0E5F2F;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+      <div
+        class="container mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center">
+          <a href="#" class="text-3xl font-['Pacifico'] text-primary mr-10"
+            >logo</a
+          >
+          <nav class="hidden md:flex space-x-8">
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >Home</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >Team</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >News</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >Fixtures</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >Shop</a
+            >
+            <a
+              href="#"
+              class="text-gray-800 font-medium hover:text-primary transition-colors"
+              >Contact</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center space-x-6">
+          <div class="hidden md:flex space-x-4">
+            <a
+              href="#"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-primary hover:text-white transition-colors"
+            >
+              <i class="ri-facebook-fill"></i>
+            </a>
+            <a
+              href="#"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-primary hover:text-white transition-colors"
+            >
+              <i class="ri-twitter-fill"></i>
+            </a>
+            <a
+              href="#"
+              class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-primary hover:text-white transition-colors"
+            >
+              <i class="ri-instagram-fill"></i>
+            </a>
+          </div>
+          <button
+            class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+          >
+            Join the Club
+          </button>
+          <button class="md:hidden w-10 h-10 flex items-center justify-center">
+            <i class="ri-menu-line text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Banner -->
+    <section
+      class="w-full h-screen relative mt-16"
+      style="background-image: url('https://readdy.ai/api/search-image?query=A%20majestic%20view%20of%20a%20rural%20Kenyan%20football%20field%20at%20sunset%2C%20with%20Mount%20Kenya%20in%20background%2C%20local%20spectators%20in%20traditional%20attire%20watching%20a%20match%2C%20authentic%20African%20atmosphere%2C%20cultural%20heritage%20meets%20modern%20sport%2C%20dramatic%20lighting%20and%20composition&width=1920&height=1080&seq=1&orientation=landscape'); background-size: cover; background-position: center;"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-primary/90 to-transparent"
+      ></div>
+      <div class="container mx-auto px-4 h-full flex items-center">
+        <div class="w-full md:w-3/5 text-white z-10">
+          <span
+            class="inline-block bg-secondary/20 text-secondary px-4 py-1 !rounded-full text-sm font-medium mb-6"
+            >Est. 2024 • Kirinyaga County</span
+          >
+          <h1 class="text-4xl md:text-6xl font-bold mb-6">
+            Simba wa Mwea<span
+              class="block text-2xl md:text-3xl mt-2 text-secondary"
+              >Uniting Through Football</span
+            >
+          </h1>
+          <p class="text-xl mb-8 leading-relaxed">
+            Born from the passion of local youth and community leaders in early
+            2024, Mwea Legends FC represents the aspirations of our region.
+            Through football, we celebrate our culture, nurture talent, and
+            build lasting community bonds.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button
+              class="bg-secondary text-gray-900 px-8 py-4 !rounded-button font-semibold hover:bg-opacity-90 transition-colors whitespace-nowrap flex items-center"
+            >
+              <span>Join Our Club</span>
+              <i class="ri-arrow-right-line ml-2"></i>
+            </button>
+            <button
+              class="bg-white/10 backdrop-blur text-white border-2 border-white/20 px-8 py-4 !rounded-button font-semibold hover:bg-white/20 transition-colors whitespace-nowrap flex items-center"
+            >
+              <span>Our Journey</span>
+              <i class="ri-arrow-right-line ml-2"></i>
+            </button>
+          </div>
+          <div class="mt-12 grid grid-cols-3 gap-8">
+            <div class="text-center">
+              <span class="block text-3xl font-bold text-secondary">300+</span>
+              <span class="text-sm text-white/80">Active Members</span>
+            </div>
+            <div class="text-center">
+              <span class="block text-3xl font-bold text-secondary">15</span>
+              <span class="text-sm text-white/80">Youth Teams</span>
+            </div>
+            <div class="text-center">
+              <span class="block text-3xl font-bold text-secondary">8</span>
+              <span class="text-sm text-white/80">Community Programs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Latest Match Result -->
+    <section class="py-10 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="bg-gray-100 !rounded-lg p-6 md:p-10 shadow-sm">
+          <div class="text-center mb-6">
+            <h2 class="text-xl font-semibold text-gray-500">
+              Premier League • June 22, 2025
+            </h2>
+          </div>
+          <div
+            class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10"
+          >
+            <div class="flex flex-col items-center">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Mwea%20Legends%20FC%20with%20green%20and%20gold%20colors%2C%20featuring%20a%20stylized%20lion%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=120&height=120&seq=2&orientation=squarish"
+                alt="Mwea Legends FC"
+                class="w-20 h-20 object-contain mb-2"
+              />
+              <h3 class="text-xl font-bold">Mwea Legends FC</h3>
+            </div>
+            <div class="flex items-center">
+              <span class="text-4xl md:text-6xl font-bold text-primary">3</span>
+              <span class="mx-4 text-2xl md:text-4xl font-bold text-gray-400"
+                >:</span
+              >
+              <span class="text-4xl md:text-6xl font-bold text-gray-700"
+                >1</span
+              >
+            </div>
+            <div class="flex flex-col items-center">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Nairobi%20City%20Stars%20with%20blue%20and%20white%20colors%2C%20featuring%20a%20stylized%20star%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=120&height=120&seq=3&orientation=squarish"
+                alt="Nairobi City Stars"
+                class="w-20 h-20 object-contain mb-2"
+              />
+              <h3 class="text-xl font-bold">Nairobi City Stars</h3>
+            </div>
+          </div>
+          <div class="mt-8 flex justify-center">
+            <button
+              class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+            >
+              Match Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Club History -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <span
+            class="inline-block bg-primary/10 text-primary px-4 py-1 !rounded-full text-sm font-medium mb-4"
+            >Our Story</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Building a Legacy</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            From a grassroots initiative to a symbol of community pride, our
+            journey embodies the spirit of Mwea and its people.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+          <div>
+            <h3 class="text-2xl font-bold text-primary mb-6">
+              Club Leadership
+            </h3>
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20middle-aged%20Kenyan%20man%20in%20business%20attire%2C%20confident%20and%20welcoming%20expression%2C%20leadership%20portrait%2C%20natural%20lighting&width=100&height=100&seq=30&orientation=squarish"
+                  alt="Chairman"
+                  class="w-16 h-16 !rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-bold">John Kamau</h4>
+                  <p class="text-sm text-gray-500">Club Chairman</p>
+                  <p class="text-sm text-gray-600 mt-1">
+                    "Together, we're building more than a club - we're creating
+                    opportunities for our youth."
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20Kenyan%20woman%20in%20her%2040s%20wearing%20professional%20attire%2C%20warm%20and%20professional%20expression%2C%20leadership%20portrait%2C%20natural%20lighting&width=100&height=100&seq=31&orientation=squarish"
+                  alt="Secretary"
+                  class="w-16 h-16 !rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-bold">Grace Wanjiru</h4>
+                  <p class="text-sm text-gray-500">Club Secretary</p>
+                  <p class="text-sm text-gray-600 mt-1">
+                    "Our focus is on developing both athletic excellence and
+                    strong character."
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20young%20Kenyan%20man%20in%20sports%20attire%2C%20enthusiastic%20expression%2C%20coaching%20staff%20portrait%2C%20natural%20lighting&width=100&height=100&seq=32&orientation=squarish"
+                  alt="Head Coach"
+                  class="w-16 h-16 !rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-bold">David Odhiambo</h4>
+                  <p class="text-sm text-gray-500">Head Coach</p>
+                  <p class="text-sm text-gray-600 mt-1">
+                    "We're committed to playing attractive, winning football
+                    that makes our community proud."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-primary mb-6">
+              2024 Achievements
+            </h3>
+            <div class="space-y-4">
+              <div class="bg-gray-50 !rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-semibold">Regional Youth Tournament</span>
+                  <span class="text-secondary font-bold">Champions</span>
+                </div>
+                <p class="text-sm text-gray-600">
+                  Our U-17 team showcased exceptional talent and teamwork
+                </p>
+              </div>
+              <div class="bg-gray-50 !rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-semibold">Community League</span>
+                  <span class="text-secondary font-bold">Runners-up</span>
+                </div>
+                <p class="text-sm text-gray-600">
+                  Senior team's impressive debut season performance
+                </p>
+              </div>
+              <div class="bg-gray-50 !rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-semibold">Grassroots Development</span>
+                  <span class="text-secondary font-bold">300+ Youth</span>
+                </div>
+                <p class="text-sm text-gray-600">
+                  Successful launch of our youth development program
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="relative max-w-4xl mx-auto pl-10 border-l-2 border-primary space-y-16"
+        >
+          <div class="timeline-item relative">
+            <div class="bg-white shadow-md !rounded-lg p-6 ml-6">
+              <h3 class="text-2xl font-bold text-primary mb-2">
+                January 2024: The Foundation
+              </h3>
+              <p class="text-gray-600 mb-4">
+                A group of community leaders and football enthusiasts came
+                together to establish Mwea Legends FC, with a vision to unite
+                and inspire through football.
+              </p>
+              <div class="grid grid-cols-2 gap-4">
+                <img
+                  src="https://readdy.ai/api/search-image?query=A%20group%20of%20diverse%20Kenyan%20community%20leaders%20and%20young%20footballers%20gathered%20on%20a%20local%20football%20field%2C%20modern%20sports%20photography%2C%20community%20unity%2C%20natural%20lighting%2C%20authentic%20moment&width=300&height=200&seq=4&orientation=landscape"
+                  alt="Founding Meeting"
+                  class="!rounded-md w-full h-40 object-cover"
+                />
+                <img
+                  src="https://readdy.ai/api/search-image?query=A%20modern%20community%20football%20training%20session%20in%20rural%20Kenya%2C%20young%20players%20in%20green%20uniforms%2C%20coaching%20staff%2C%20local%20spectators%2C%20natural%20setting&width=300&height=200&seq=5&orientation=landscape"
+                  alt="First Training"
+                  class="!rounded-md w-full h-40 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item relative">
+            <div class="bg-white shadow-md !rounded-lg p-6 ml-6">
+              <h3 class="text-2xl font-bold text-primary mb-2">
+                1997: First Major Trophy
+              </h3>
+              <p class="text-gray-600 mb-4">
+                After years of development, the club won its first regional
+                championship, marking the beginning of a successful era.
+              </p>
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20photograph%20from%20the%20late%201990s%20showing%20African%20football%20players%20in%20green%20jerseys%20celebrating%20with%20a%20trophy%2C%20team%20celebration%2C%20victory%20moment%2C%20sports%20achievement%2C%20historical%20sports%20image%20from%20Kenya&width=600&height=300&seq=6&orientation=landscape"
+                alt="First Trophy"
+                class="!rounded-md w-full h-60 object-cover"
+              />
+            </div>
+          </div>
+          <div class="timeline-item relative">
+            <div class="bg-white shadow-md !rounded-lg p-6 ml-6">
+              <h3 class="text-2xl font-bold text-primary mb-2">
+                2008: New Stadium
+              </h3>
+              <p class="text-gray-600 mb-4">
+                The completion of our modern stadium marked a new chapter in the
+                club's history, providing a proper home for our growing fanbase.
+              </p>
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20modern%20football%20stadium%20in%20Kenya%20with%20green%20and%20gold%20colors%2C%20filled%20with%20fans%2C%20professional%20sports%20facility%2C%20aerial%20view%2C%20contemporary%20architecture%2C%20evening%20lighting%2C%20African%20football%20venue&width=600&height=300&seq=7&orientation=landscape"
+                alt="New Stadium"
+                class="!rounded-md w-full h-60 object-cover"
+              />
+            </div>
+          </div>
+          <div class="timeline-item relative">
+            <div class="bg-white shadow-md !rounded-lg p-6 ml-6">
+              <h3 class="text-2xl font-bold text-primary mb-2">
+                2023: Premier League Champions
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Our crowning achievement came when we lifted the Premier League
+                trophy for the first time, cementing our status among Kenya's
+                elite clubs.
+              </p>
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20football%20team%20in%20green%20and%20gold%20uniforms%20celebrating%20with%20a%20championship%20trophy%2C%20players%20lifting%20the%20cup%2C%20confetti%20falling%2C%20jubilant%20celebration%2C%20professional%20sports%20victory%2C%20modern%20football%20achievement&width=600&height=300&seq=8&orientation=landscape"
+                alt="Championship"
+                class="!rounded-md w-full h-60 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Next Match -->
+    <section class="py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Next Match</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Join us for our upcoming battle as we continue our journey in the
+            Premier League.
+          </p>
+        </div>
+        <div class="bg-white shadow-md !rounded-lg p-8 max-w-4xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row items-center justify-between gap-8"
+          >
+            <div class="flex flex-col items-center text-center">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Mwea%20Legends%20FC%20with%20green%20and%20gold%20colors%2C%20featuring%20a%20stylized%20lion%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=120&height=120&seq=9&orientation=squarish"
+                alt="Mwea Legends FC"
+                class="w-24 h-24 object-contain mb-4"
+              />
+              <h3 class="text-xl font-bold">Mwea Legends FC</h3>
+              <p class="text-gray-500">Home</p>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="bg-gray-100 !rounded-lg px-6 py-3 mb-4">
+                <p class="text-gray-600 font-medium">
+                  Premier League • Matchday 28
+                </p>
+              </div>
+              <p class="text-xl font-bold mb-4">
+                Sunday, June 29, 2025 • 15:00
+              </p>
+              <div class="flex space-x-6 mb-6">
+                <div class="countdown-item flex flex-col items-center w-16">
+                  <span class="text-3xl font-bold text-primary" id="days"
+                    >03</span
+                  >
+                  <span class="text-gray-500 text-sm">Days</span>
+                </div>
+                <div class="countdown-item flex flex-col items-center w-16">
+                  <span class="text-3xl font-bold text-primary" id="hours"
+                    >18</span
+                  >
+                  <span class="text-gray-500 text-sm">Hours</span>
+                </div>
+                <div class="countdown-item flex flex-col items-center w-16">
+                  <span class="text-3xl font-bold text-primary" id="minutes"
+                    >45</span
+                  >
+                  <span class="text-gray-500 text-sm">Minutes</span>
+                </div>
+                <div class="countdown-item flex flex-col items-center w-16">
+                  <span class="text-3xl font-bold text-primary" id="seconds"
+                    >22</span
+                  >
+                  <span class="text-gray-500 text-sm">Seconds</span>
+                </div>
+              </div>
+              <button
+                class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Get Tickets
+              </button>
+            </div>
+            <div class="flex flex-col items-center text-center">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Kisumu%20Lakeside%20FC%20with%20blue%20and%20white%20colors%2C%20featuring%20a%20stylized%20wave%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=120&height=120&seq=10&orientation=squarish"
+                alt="Kisumu Lakeside FC"
+                class="w-24 h-24 object-contain mb-4"
+              />
+              <h3 class="text-xl font-bold">Kisumu Lakeside FC</h3>
+              <p class="text-gray-500">Away</p>
+            </div>
+          </div>
+          <div class="mt-10 pt-8 border-t border-gray-200">
+            <div class="flex justify-center">
+              <div class="bg-gray-100 !rounded-lg px-4 py-2 flex items-center">
+                <i class="ri-map-pin-line text-primary mr-2"></i>
+                <span class="text-gray-700"
+                  >Mwea Legends Stadium, Kirinyaga</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Team Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Meet Our Squad</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            The heart and soul of Mwea Legends FC - a blend of experienced
+            veterans and exciting young talent.
+          </p>
+        </div>
+        <div class="mb-8 flex flex-wrap justify-center gap-4">
+          <button
+            class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap active"
+          >
+            All Players
+          </button>
+          <button
+            class="bg-gray-100 text-gray-700 px-5 py-2 !rounded-button font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+          >
+            Goalkeepers
+          </button>
+          <button
+            class="bg-gray-100 text-gray-700 px-5 py-2 !rounded-button font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+          >
+            Defenders
+          </button>
+          <button
+            class="bg-gray-100 text-gray-700 px-5 py-2 !rounded-button font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+          >
+            Midfielders
+          </button>
+          <button
+            class="bg-gray-100 text-gray-700 px-5 py-2 !rounded-button font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+          >
+            Forwards
+          </button>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+        >
+          <!-- Player 1 -->
+          <div
+            class="player-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-80">
+              <img
+                src="https://readdy.ai/api/search-image?query=Professional%20portrait%20of%20an%20African%20male%20football%20goalkeeper%20in%20a%20green%20jersey%20with%20gold%20accents%2C%20confident%20pose%2C%20athletic%20build%2C%20standing%20position%2C%20studio%20lighting%2C%20sports%20photography%20style&width=400&height=600&seq=11&orientation=portrait"
+                alt="Daniel Omondi"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <h3 class="text-xl font-bold">Daniel Omondi</h3>
+                <div class="flex items-center">
+                  <span
+                    class="bg-primary text-white px-2 py-1 !rounded-sm text-xs font-medium mr-2"
+                    >1</span
+                  >
+                  <span>Goalkeeper</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="player-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-white"
+            >
+              <h3 class="text-2xl font-bold mb-2">Daniel Omondi</h3>
+              <p class="text-lg mb-1">Goalkeeper • #1</p>
+              <p class="text-sm mb-4">Age: 29 • Height: 1.92m</p>
+              <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6">
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">124</span>
+                  <span class="text-xs">Appearances</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">46</span>
+                  <span class="text-xs">Clean Sheets</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">3</span>
+                  <span class="text-xs">Trophies</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">12</span>
+                  <span class="text-xs">Int'l Caps</span>
+                </div>
+              </div>
+              <button
+                class="bg-white text-primary px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Player Profile
+              </button>
+            </div>
+          </div>
+          <!-- Player 2 -->
+          <div
+            class="player-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-80">
+              <img
+                src="https://readdy.ai/api/search-image?query=Professional%20portrait%20of%20an%20African%20male%20football%20defender%20in%20a%20green%20jersey%20with%20gold%20accents%2C%20confident%20pose%2C%20athletic%20build%2C%20standing%20position%2C%20studio%20lighting%2C%20sports%20photography%20style&width=400&height=600&seq=12&orientation=portrait"
+                alt="James Kimani"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <h3 class="text-xl font-bold">James Kimani</h3>
+                <div class="flex items-center">
+                  <span
+                    class="bg-primary text-white px-2 py-1 !rounded-sm text-xs font-medium mr-2"
+                    >4</span
+                  >
+                  <span>Defender</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="player-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-white"
+            >
+              <h3 class="text-2xl font-bold mb-2">James Kimani</h3>
+              <p class="text-lg mb-1">Defender • #4</p>
+              <p class="text-sm mb-4">Age: 27 • Height: 1.85m</p>
+              <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6">
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">156</span>
+                  <span class="text-xs">Appearances</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">8</span>
+                  <span class="text-xs">Goals</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">4</span>
+                  <span class="text-xs">Trophies</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">24</span>
+                  <span class="text-xs">Int'l Caps</span>
+                </div>
+              </div>
+              <button
+                class="bg-white text-primary px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Player Profile
+              </button>
+            </div>
+          </div>
+          <!-- Player 3 -->
+          <div
+            class="player-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-80">
+              <img
+                src="https://readdy.ai/api/search-image?query=Professional%20portrait%20of%20an%20African%20male%20football%20midfielder%20in%20a%20green%20jersey%20with%20gold%20accents%2C%20confident%20pose%2C%20athletic%20build%2C%20standing%20position%2C%20studio%20lighting%2C%20sports%20photography%20style&width=400&height=600&seq=13&orientation=portrait"
+                alt="Victor Otieno"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <h3 class="text-xl font-bold">Victor Otieno</h3>
+                <div class="flex items-center">
+                  <span
+                    class="bg-primary text-white px-2 py-1 !rounded-sm text-xs font-medium mr-2"
+                    >8</span
+                  >
+                  <span>Midfielder</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="player-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-white"
+            >
+              <h3 class="text-2xl font-bold mb-2">Victor Otieno</h3>
+              <p class="text-lg mb-1">Midfielder • #8</p>
+              <p class="text-sm mb-4">Age: 25 • Height: 1.78m</p>
+              <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6">
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">142</span>
+                  <span class="text-xs">Appearances</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">32</span>
+                  <span class="text-xs">Goals</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">48</span>
+                  <span class="text-xs">Assists</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">18</span>
+                  <span class="text-xs">Int'l Caps</span>
+                </div>
+              </div>
+              <button
+                class="bg-white text-primary px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Player Profile
+              </button>
+            </div>
+          </div>
+          <!-- Player 4 -->
+          <div
+            class="player-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-80">
+              <img
+                src="https://readdy.ai/api/search-image?query=Professional%20portrait%20of%20an%20African%20male%20football%20forward%20in%20a%20green%20jersey%20with%20gold%20accents%2C%20confident%20pose%2C%20athletic%20build%2C%20standing%20position%2C%20studio%20lighting%2C%20sports%20photography%20style&width=400&height=600&seq=14&orientation=portrait"
+                alt="Samuel Mwangi"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <h3 class="text-xl font-bold">Samuel Mwangi</h3>
+                <div class="flex items-center">
+                  <span
+                    class="bg-primary text-white px-2 py-1 !rounded-sm text-xs font-medium mr-2"
+                    >9</span
+                  >
+                  <span>Forward</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="player-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-white"
+            >
+              <h3 class="text-2xl font-bold mb-2">Samuel Mwangi</h3>
+              <p class="text-lg mb-1">Forward • #9</p>
+              <p class="text-sm mb-4">Age: 26 • Height: 1.83m</p>
+              <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6">
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">128</span>
+                  <span class="text-xs">Appearances</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">87</span>
+                  <span class="text-xs">Goals</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">36</span>
+                  <span class="text-xs">Assists</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold">22</span>
+                  <span class="text-xs">Int'l Caps</span>
+                </div>
+              </div>
+              <button
+                class="bg-white text-primary px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Player Profile
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 text-center">
+          <button
+            class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+          >
+            View Full Squad
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Latest News -->
+    <section class="py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Latest News</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Stay updated with the latest happenings at Mwea Legends FC.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Featured News -->
+          <div
+            class="news-card relative group overflow-hidden !rounded-lg shadow-md bg-white col-span-1 md:col-span-2 row-span-2"
+          >
+            <div class="relative h-96">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20football%20team%20celebrating%20a%20victory%20with%20a%20trophy%2C%20players%20in%20green%20and%20gold%20uniforms%2C%20jubilant%20celebration%2C%20confetti%2C%20professional%20sports%20photography%2C%20championship%20moment%2C%20team%20achievement&width=800&height=600&seq=15&orientation=landscape"
+                alt="Champions Again!"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white"
+              >
+                <span
+                  class="inline-block bg-primary text-white px-3 py-1 !rounded-full text-xs font-medium mb-3"
+                  >Club News</span
+                >
+                <h3 class="text-2xl font-bold mb-2">
+                  Champions Again! Mwea Legends Secure Second Consecutive League
+                  Title
+                </h3>
+                <p class="text-sm text-gray-200 mb-4">June 24, 2025</p>
+                <p class="text-gray-200 line-clamp-2">
+                  In a thrilling final match of the season, our team secured the
+                  points needed to lift the trophy once again, cementing our
+                  dynasty in Kenyan football.
+                </p>
+              </div>
+            </div>
+            <div
+              class="news-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white"
+            >
+              <span
+                class="inline-block bg-white text-primary px-3 py-1 !rounded-full text-xs font-medium mb-3"
+                >Club News</span
+              >
+              <h3 class="text-2xl font-bold mb-2">
+                Champions Again! Mwea Legends Secure Second Consecutive League
+                Title
+              </h3>
+              <p class="text-sm mb-4">June 24, 2025</p>
+              <p class="mb-6">
+                In a thrilling final match of the season, our team secured the
+                points needed to lift the trophy once again, cementing our
+                dynasty in Kenyan football. The victory came after a hard-fought
+                campaign that saw our squad overcome numerous challenges.
+              </p>
+              <button
+                class="bg-white text-primary px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Read Full Story
+              </button>
+            </div>
+          </div>
+          <!-- News 2 -->
+          <div
+            class="news-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-64">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20football%20player%20signing%20a%20contract%2C%20professional%20sports%20photography%2C%20business%20meeting%2C%20new%20player%20transfer%2C%20football%20club%20office%20setting%2C%20formal%20occasion&width=400&height=300&seq=16&orientation=landscape"
+                alt="New Signing"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <span
+                  class="inline-block bg-secondary text-white px-3 py-1 !rounded-full text-xs font-medium mb-2"
+                  >Transfer News</span
+                >
+                <h3 class="text-lg font-bold mb-1">
+                  Club Signs Rising Star Ibrahim Kamau from Youth Academy
+                </h3>
+                <p class="text-xs text-gray-200">June 20, 2025</p>
+              </div>
+            </div>
+            <div
+              class="news-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 text-white"
+            >
+              <span
+                class="inline-block bg-white text-primary px-3 py-1 !rounded-full text-xs font-medium mb-2"
+                >Transfer News</span
+              >
+              <h3 class="text-lg font-bold mb-2">
+                Club Signs Rising Star Ibrahim Kamau from Youth Academy
+              </h3>
+              <p class="text-xs mb-3">June 20, 2025</p>
+              <p class="text-sm mb-4">
+                The 18-year-old midfielder has signed his first professional
+                contract after impressing in the youth ranks.
+              </p>
+              <button
+                class="bg-white text-primary px-4 py-2 !rounded-button text-sm font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Read More
+              </button>
+            </div>
+          </div>
+          <!-- News 3 -->
+          <div
+            class="news-card relative group overflow-hidden !rounded-lg shadow-md bg-white"
+          >
+            <div class="relative h-64">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20football%20team%20training%20session%2C%20players%20in%20training%20kits%2C%20coach%20giving%20instructions%2C%20professional%20sports%20practice%2C%20football%20field%2C%20team%20preparation&width=400&height=300&seq=17&orientation=landscape"
+                alt="Training Session"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white"
+              >
+                <span
+                  class="inline-block bg-primary text-white px-3 py-1 !rounded-full text-xs font-medium mb-2"
+                  >Team News</span
+                >
+                <h3 class="text-lg font-bold mb-1">
+                  Pre-Season Training Camp Begins in Naivasha
+                </h3>
+                <p class="text-xs text-gray-200">June 18, 2025</p>
+              </div>
+            </div>
+            <div
+              class="news-overlay absolute inset-0 bg-primary/90 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 text-white"
+            >
+              <span
+                class="inline-block bg-white text-primary px-3 py-1 !rounded-full text-xs font-medium mb-2"
+                >Team News</span
+              >
+              <h3 class="text-lg font-bold mb-2">
+                Pre-Season Training Camp Begins in Naivasha
+              </h3>
+              <p class="text-xs mb-3">June 18, 2025</p>
+              <p class="text-sm mb-4">
+                The squad has gathered at our training facility in Naivasha to
+                begin preparations for the upcoming season.
+              </p>
+              <button
+                class="bg-white text-primary px-4 py-2 !rounded-button text-sm font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 text-center">
+          <button
+            class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+          >
+            View All News
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- League Table -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">League Table</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Current standings in the Kenyan Premier League 2024/25 season.
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table
+            class="min-w-full bg-white !rounded-lg shadow-md overflow-hidden"
+          >
+            <thead>
+              <tr class="bg-gray-100 text-gray-700">
+                <th class="py-3 px-4 text-left font-semibold">Pos</th>
+                <th class="py-3 px-4 text-left font-semibold">Club</th>
+                <th class="py-3 px-4 text-center font-semibold">P</th>
+                <th class="py-3 px-4 text-center font-semibold">W</th>
+                <th class="py-3 px-4 text-center font-semibold">D</th>
+                <th class="py-3 px-4 text-center font-semibold">L</th>
+                <th class="py-3 px-4 text-center font-semibold">GF</th>
+                <th class="py-3 px-4 text-center font-semibold">GA</th>
+                <th class="py-3 px-4 text-center font-semibold">GD</th>
+                <th class="py-3 px-4 text-center font-semibold">Pts</th>
+                <th class="py-3 px-4 text-center font-semibold">Form</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-primary/10 border-l-4 border-primary">
+                <td class="py-3 px-4 font-bold">1</td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Mwea%20Legends%20FC%20with%20green%20and%20gold%20colors%2C%20featuring%20a%20stylized%20lion%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=40&height=40&seq=18&orientation=squarish"
+                      alt="Mwea Legends FC"
+                      class="w-6 h-6 mr-3"
+                    />
+                    <span class="font-semibold">Mwea Legends FC</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-center">27</td>
+                <td class="py-3 px-4 text-center">21</td>
+                <td class="py-3 px-4 text-center">4</td>
+                <td class="py-3 px-4 text-center">2</td>
+                <td class="py-3 px-4 text-center">62</td>
+                <td class="py-3 px-4 text-center">18</td>
+                <td class="py-3 px-4 text-center">+44</td>
+                <td class="py-3 px-4 text-center font-bold">67</td>
+                <td class="py-3 px-4">
+                  <div class="flex space-x-1">
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-3 px-4 font-bold">2</td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Nairobi%20City%20Stars%20with%20blue%20and%20white%20colors%2C%20featuring%20a%20stylized%20star%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=40&height=40&seq=19&orientation=squarish"
+                      alt="Nairobi City Stars"
+                      class="w-6 h-6 mr-3"
+                    />
+                    <span class="font-semibold">Nairobi City Stars</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-center">27</td>
+                <td class="py-3 px-4 text-center">19</td>
+                <td class="py-3 px-4 text-center">3</td>
+                <td class="py-3 px-4 text-center">5</td>
+                <td class="py-3 px-4 text-center">54</td>
+                <td class="py-3 px-4 text-center">22</td>
+                <td class="py-3 px-4 text-center">+32</td>
+                <td class="py-3 px-4 text-center font-bold">60</td>
+                <td class="py-3 px-4">
+                  <div class="flex space-x-1">
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-red-500 text-white text-xs flex items-center justify-center"
+                      >L</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-3 px-4 font-bold">3</td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Kisumu%20Lakeside%20FC%20with%20blue%20and%20white%20colors%2C%20featuring%20a%20stylized%20wave%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=40&height=40&seq=20&orientation=squarish"
+                      alt="Kisumu Lakeside FC"
+                      class="w-6 h-6 mr-3"
+                    />
+                    <span class="font-semibold">Kisumu Lakeside FC</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-center">27</td>
+                <td class="py-3 px-4 text-center">17</td>
+                <td class="py-3 px-4 text-center">6</td>
+                <td class="py-3 px-4 text-center">4</td>
+                <td class="py-3 px-4 text-center">48</td>
+                <td class="py-3 px-4 text-center">24</td>
+                <td class="py-3 px-4 text-center">+24</td>
+                <td class="py-3 px-4 text-center font-bold">57</td>
+                <td class="py-3 px-4">
+                  <div class="flex space-x-1">
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-3 px-4 font-bold">4</td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Mombasa%20United%20with%20red%20and%20white%20colors%2C%20featuring%20a%20stylized%20anchor%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=40&height=40&seq=21&orientation=squarish"
+                      alt="Mombasa United"
+                      class="w-6 h-6 mr-3"
+                    />
+                    <span class="font-semibold">Mombasa United</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-center">27</td>
+                <td class="py-3 px-4 text-center">15</td>
+                <td class="py-3 px-4 text-center">5</td>
+                <td class="py-3 px-4 text-center">7</td>
+                <td class="py-3 px-4 text-center">42</td>
+                <td class="py-3 px-4 text-center">28</td>
+                <td class="py-3 px-4 text-center">+14</td>
+                <td class="py-3 px-4 text-center font-bold">50</td>
+                <td class="py-3 px-4">
+                  <div class="flex space-x-1">
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-red-500 text-white text-xs flex items-center justify-center"
+                      >L</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-3 px-4 font-bold">5</td>
+                <td class="py-3 px-4">
+                  <div class="flex items-center">
+                    <img
+                      src="https://readdy.ai/api/search-image?query=A%20minimalist%20football%20club%20crest%20logo%20for%20Eldoret%20Falcons%20with%20purple%20and%20gold%20colors%2C%20featuring%20a%20stylized%20falcon%2C%20shield%20design%2C%20professional%20sports%20team%20emblem%2C%20clean%20lines%2C%20modern%20design&width=40&height=40&seq=22&orientation=squarish"
+                      alt="Eldoret Falcons"
+                      class="w-6 h-6 mr-3"
+                    />
+                    <span class="font-semibold">Eldoret Falcons</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-center">27</td>
+                <td class="py-3 px-4 text-center">14</td>
+                <td class="py-3 px-4 text-center">7</td>
+                <td class="py-3 px-4 text-center">6</td>
+                <td class="py-3 px-4 text-center">38</td>
+                <td class="py-3 px-4 text-center">26</td>
+                <td class="py-3 px-4 text-center">+12</td>
+                <td class="py-3 px-4 text-center font-bold">49</td>
+                <td class="py-3 px-4">
+                  <div class="flex space-x-1">
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-green-500 text-white text-xs flex items-center justify-center"
+                      >W</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-gray-300 text-white text-xs flex items-center justify-center"
+                      >D</span
+                    >
+                    <span
+                      class="w-5 h-5 !rounded-full bg-red-500 text-white text-xs flex items-center justify-center"
+                      >L</span
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-10 text-center">
+          <button
+            class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+          >
+            View Full Table
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Community Section -->
+    <section class="py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Community</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Mwea Legends FC is more than just a football club - we're a
+            community united by passion.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Fan Zone -->
+          <div class="bg-white shadow-md !rounded-lg overflow-hidden">
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=Football%20fans%20cheering%20in%20a%20stadium%2C%20wearing%20green%20and%20gold%20team%20colors%2C%20waving%20flags%20and%20scarves%2C%20passionate%20supporters%2C%20match%20atmosphere%2C%20sports%20fandom&width=600&height=400&seq=23&orientation=landscape"
+                alt="Fan Zone"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-primary mb-3">Fan Zone</h3>
+              <p class="text-gray-600 mb-4">
+                Join our passionate supporters and become part of the Mwea
+                Legends family. Share your experiences and connect with fellow
+                fans.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="bg-gray-100 text-gray-700 px-3 py-1 !rounded-full text-sm"
+                  >#MweaLegends</span
+                >
+                <span
+                  class="bg-gray-100 text-gray-700 px-3 py-1 !rounded-full text-sm"
+                  >#GreenArmy</span
+                >
+                <span
+                  class="bg-gray-100 text-gray-700 px-3 py-1 !rounded-full text-sm"
+                  >#LegendsFaithful</span
+                >
+              </div>
+              <button
+                class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Fan Gallery
+              </button>
+            </div>
+          </div>
+          <!-- Youth Academy -->
+          <div class="bg-white shadow-md !rounded-lg overflow-hidden">
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=Young%20African%20football%20players%20in%20training%2C%20youth%20academy%20session%2C%20children%20learning%20football%20skills%2C%20sports%20education%2C%20coaching%20young%20talent%2C%20football%20development%20program&width=600&height=400&seq=24&orientation=landscape"
+                alt="Youth Academy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-primary mb-3">Youth Academy</h3>
+              <p class="text-gray-600 mb-4">
+                Our renowned youth development program nurtures the next
+                generation of football talent, providing a pathway to
+                professional careers.
+              </p>
+              <ul class="mb-6 space-y-2">
+                <li class="flex items-center">
+                  <i class="ri-check-line text-primary mr-2"></i>
+                  <span>Professional coaching staff</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="ri-check-line text-primary mr-2"></i>
+                  <span>State-of-the-art training facilities</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="ri-check-line text-primary mr-2"></i>
+                  <span>Educational support programs</span>
+                </li>
+              </ul>
+              <button
+                class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+          <!-- Community Outreach -->
+          <div class="bg-white shadow-md !rounded-lg overflow-hidden">
+            <div class="h-48 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=Football%20players%20in%20green%20uniforms%20visiting%20a%20local%20school%2C%20community%20outreach%20program%2C%20footballers%20interacting%20with%20children%2C%20charity%20work%2C%20sports%20giving%20back%20to%20community%2C%20social%20responsibility&width=600&height=400&seq=25&orientation=landscape"
+                alt="Community Outreach"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-primary mb-3">
+                Community Outreach
+              </h3>
+              <p class="text-gray-600 mb-4">
+                We're committed to making a positive impact beyond the pitch
+                through various community initiatives and charitable programs.
+              </p>
+              <div class="mb-6">
+                <div class="flex items-center mb-2">
+                  <div
+                    class="w-12 h-12 !rounded-full bg-primary/10 flex items-center justify-center mr-4"
+                  >
+                    <i class="ri-heart-line text-primary text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold">Mwea Football for All</h4>
+                    <p class="text-sm text-gray-500">
+                      Providing access to football for underprivileged youth
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div
+                    class="w-12 h-12 !rounded-full bg-primary/10 flex items-center justify-center mr-4"
+                  >
+                    <i class="ri-book-open-line text-primary text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold">Education Support Program</h4>
+                    <p class="text-sm text-gray-500">
+                      Scholarships and educational resources for local students
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="bg-primary text-white px-5 py-2 !rounded-button font-medium hover:bg-opacity-90 transition-colors whitespace-nowrap"
+              >
+                Our Initiatives
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Sponsors -->
+    <section
+      class="py-16 bg-white"
+      style="background-image: url('https://readdy.ai/api/search-image?query=Subtle%20African%20textile%20pattern%20background%2C%20traditional%20Kenyan%20kanga%20fabric%20inspired%20design%2C%20muted%20earth%20tones%2C%20delicate%20geometric%20patterns%2C%20cultural%20motifs&width=1920&height=1080&seq=28&orientation=landscape'); background-blend-mode: overlay; background-opacity: 0.1;"
+    >
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Washirika Wetu<span class="block text-xl text-primary mt-2"
+              >Our Valued Partners</span
+            >
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Together with our partners, we're building a stronger future for
+            Kenyan football and our community.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="flex flex-col items-center">
+            <div class="w-24 h-24 flex items-center justify-center mb-4">
+              <i class="ri-nike-fill text-5xl text-gray-800"></i>
+            </div>
+            <h3 class="text-lg font-bold">Nike</h3>
+            <p class="text-sm text-gray-500 text-center">
+              Official Kit Supplier
+            </p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-24 h-24 flex items-center justify-center mb-4">
+              <i class="ri-bank-fill text-5xl text-gray-800"></i>
+            </div>
+            <h3 class="text-lg font-bold">Kenya National Bank</h3>
+            <p class="text-sm text-gray-500 text-center">Main Sponsor</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-24 h-24 flex items-center justify-center mb-4">
+              <i class="ri-flight-takeoff-fill text-5xl text-gray-800"></i>
+            </div>
+            <h3 class="text-lg font-bold">Kenya Airways</h3>
+            <p class="text-sm text-gray-500 text-center">
+              Official Airline Partner
+            </p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-24 h-24 flex items-center justify-center mb-4">
+              <i class="ri-hotel-fill text-5xl text-gray-800"></i>
+            </div>
+            <h3 class="text-lg font-bold">Serena Hotels</h3>
+            <p class="text-sm text-gray-500 text-center">Hospitality Partner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer
+      class="bg-gray-900 text-white pt-16 pb-8"
+      style="background-image: url('https://readdy.ai/api/search-image?query=Dark%20African%20pattern%20background%20with%20traditional%20Kenyan%20tribal%20motifs%2C%20subtle%20geometric%20shapes%2C%20cultural%20patterns%20in%20deep%20charcoal%20tones%2C%20modern%20interpretation%20of%20heritage%20designs&width=1920&height=1080&seq=29&orientation=landscape'); background-blend-mode: overlay;"
+    >
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <a
+              href="#"
+              class="text-3xl font-['Pacifico'] text-white mb-6 inline-block"
+              >logo</a
+            >
+            <p class="text-gray-400 mb-6">
+              Born from passion, driven by excellence. Since 1985, we've been
+              more than a club - we're a community legacy.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-twitter-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-primary transition-colors"
+              >
+                <i class="ri-youtube-fill"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Team</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Fixtures</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >News</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Shop</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Club Information</h3>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >History</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Stadium</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Youth Academy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Community</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Sponsors</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <i class="ri-map-pin-line text-primary mt-1 mr-3"></i>
+                <span class="text-gray-400"
+                  >Mwea Legends Stadium, Kirinyaga County, Kenya</span
+                >
+              </li>
+              <li class="flex items-center">
+                <i class="ri-phone-line text-primary mr-3"></i>
+                <span class="text-gray-400">+254 712 345 678</span>
+              </li>
+              <li class="flex items-center">
+                <i class="ri-mail-line text-primary mr-3"></i>
+                <span class="text-gray-400">info@mwealegends.co.ke</span>
+              </li>
+            </ul>
+            <div class="mt-6">
+              <h4 class="font-semibold mb-2">Stadium Location</h4>
+              <div class="h-40 bg-gray-800 !rounded-lg overflow-hidden">
+                <img
+                  src="https://public.readdy.ai/gen_page/map_placeholder_1280x720.png"
+                  alt="Stadium Location"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-500 text-sm mb-4 md:mb-0">
+            © 2025 Mwea Legends Football Club. All rights reserved.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              href="#"
+              class="text-gray-500 text-sm hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-gray-500 text-sm hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-gray-500 text-sm hover:text-white transition-colors"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Back to Top Button -->
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 w-12 h-12 !rounded-full bg-primary text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300"
+    >
+      <i class="ri-arrow-up-line text-xl"></i>
+    </button>
+    <script id="countdownTimer">
+      document.addEventListener("DOMContentLoaded", function () {
+        function updateCountdown() {
+          const targetDate = new Date("June 29, 2025 15:00:00").getTime();
+          const now = new Date().getTime();
+          const difference = targetDate - now;
+          const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+          document.getElementById("days").innerText = days
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("hours").innerText = hours
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("minutes").innerText = minutes
+            .toString()
+            .padStart(2, "0");
+          document.getElementById("seconds").innerText = seconds
+            .toString()
+            .padStart(2, "0");
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      });
+    </script>
+    <script id="backToTopButton">
+      document.addEventListener("DOMContentLoaded", function () {
+        const backToTopButton = document.getElementById("backToTop");
+        window.addEventListener("scroll", function () {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.remove("opacity-0", "invisible");
+            backToTopButton.classList.add("opacity-100", "visible");
+          } else {
+            backToTopButton.classList.remove("opacity-100", "visible");
+            backToTopButton.classList.add("opacity-0", "invisible");
+          }
+        });
+        backToTopButton.addEventListener("click", function () {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
